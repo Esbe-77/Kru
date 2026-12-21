@@ -6,9 +6,10 @@ T=${ANDROID_BUILD:-$(cygpath -m "$HOME")/AndroidBuild}; export JAVA_HOME=$(echo 
 O=$T/out; rm -rf "$O"; mkdir -p "$O/cls" "$O/dex" "$O/test"
 node tools/test.mjs
 node tools/resources.mjs
+[ web/fighter.js -nt tools/fighter.mjs ] || node tools/fighter.mjs
 "$BT/aapt2.exe" compile --dir android/res -o "$O/res.zip"
 VC=$(date +%y%m%d%H)
-"$BT/aapt2.exe" link -o "$O/a.apk" -I "$AJ" --manifest android/AndroidManifest.xml --java "$O/gen" --min-sdk-version 26 --target-sdk-version 36 --version-code $VC --version-name 1.0 "$O/res.zip"
+"$BT/aapt2.exe" link -o "$O/a.apk" -I "$AJ" --manifest android/AndroidManifest.xml --java "$O/gen" --min-sdk-version 26 --target-sdk-version 36 --version-code $VC --version-name 1.1 "$O/res.zip"
 "$J/javac.exe" -encoding UTF-8 -Xlint:-options -source 11 -target 11 -cp "$AJ" -d "$O/cls" "$O/gen/app/kru/R.java" android/src/app/kru/*.java
 # the phone's player must do exactly what the tested browser player does
 "$J/javac.exe" -encoding UTF-8 -d "$O/test" android/src/app/kru/Core.java tools/CoreTest.java

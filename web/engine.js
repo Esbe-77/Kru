@@ -17,7 +17,7 @@ function maker(S,pace){const it=[];let lastCue=-1;
  cue(moves){const pool=moves.flatMap(m=>MOVES[m].cue);let i=rnd(pool.length);if(i===lastCue)i=(i+1)%pool.length;lastCue=i;o.say((Math.random()<.2?pick(GENERAL):pool[i])+'.',500*pace,'')},
  len(){return it.reduce((t,x)=>t+x.gap+speak(x.s),0)}};return o}
 const speak=s=>s?350+s.length*62:0; // about how long a voice needs, in ms
-const finisher=S=>{const b=pick(BURN.filter(b=>S.stage>=3||b[0]!=='Switch kicks').filter(b=>S.stage>=4||b[0]!=='Knees')),f=[{k:'f',s:'Last thirty seconds. '+cap(sides(b[1],S.south)),gap:400,c:'',show:''}];for(let i=0;i<45;i++)f.push({k:'f',s:i<2*b[2].length?cap(sides(b[2][i%b[2].length],S.south))+'.':'',snd:'tock',gap:b[3],c:'',show:''});f[0].title=b[0];return f};
+const finisher=S=>{const b=pick(BURN.filter(b=>S.stage>=3||b[0]!=='Switch kicks').filter(b=>S.stage>=4||b[0]!=='Knees')),f=[{k:'f',s:'Last thirty seconds. '+cap(sides(b[1],S.south)),gap:400,c:'',show:''}];for(let i=0;i<45;i++)f.push({k:'f',s:i<2*b[2].length?cap(sides(b[2][i%b[2].length],S.south))+'.':'',snd:'tock',gap:b[3],c:'',show:b[4][i%b[4].length]});f[0].title=b[0];return f};
 const R=(title,sub,S,o,fin)=>({title,sub,dur:S.len*1000,items:o.it,fin:fin?{at:33000,items:finisher(S)}:null,rest:S.rest*1000,ritems:[]});
 
 function warm(S,known){const o=maker(S,1.15);o.say('Round one is a warm up. Light and loose. Walk round the bag and find your stance.',2500);o.say('{L} foot in front, {R} foot behind, about shoulder width. Weight in the middle, {R} heel off the floor.',2500);o.say('Hands at your cheekbones, elbows in, chin down.',2500);

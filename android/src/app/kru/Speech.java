@@ -44,8 +44,9 @@ class Speech {
 
     private void apply() {
         try {
-            tts.setSpeechRate(rate); Voice pick = null;
-            if (!voice.isEmpty()) for (Voice v : usable()) if (v.getName().equals(voice)) pick = v;
+            tts.setSpeechRate(rate); tts.setPitch(.96f); Voice pick = null; List<Voice> all = usable();
+            if (!voice.isEmpty()) for (Voice v : all) if (v.getName().equals(voice)) pick = v;
+            if (pick == null && !all.isEmpty()) pick = all.get(0);
             if (pick != null) tts.setVoice(pick);
             else {
                 Locale d = Locale.getDefault(); if (!d.getLanguage().equals("en")) d = Locale.UK;
@@ -54,18 +55,26 @@ class Speech {
         } catch (RuntimeException e) { /* some engines refuse a voice they listed: carry on with the one they have */ }
     }
 
+    private static int own(Voice v, String home) { return v.getLocale().getCountry().equals(home) ? 1 : 0; }
+    private Voice first() { try { return tts.getDefaultVoice(); } catch (RuntimeException e) { return null; } }
+
     private List<Voice> usable() {
         List<Voice> o = new ArrayList<>(); Set<Voice> all = null;
         try { all = tts.getVoices(); } catch (RuntimeException e) { /* engine not ready */ }
         if (all != null) for (Voice v : all) if (v != null && v.getLocale() != null && v.getLocale().getLanguage().startsWith("en") && !v.isNetworkConnectionRequired()
             && (v.getFeatures() == null || !v.getFeatures().contains(TextToSpeech.Engine.KEY_FEATURE_NOT_INSTALLED))) o.add(v);
-        Collections.sort(o, (a, b) -> a.getName().compareTo(b.getName()));
+        final Voice d = first(); final String home = Locale.getDefault().getCountry(); // best sounding first, then your own country, then the phone's own choice
+        Collections.sort(o, (a, b) -> {
+            int c = b.getQuality() - a.getQuality(); if (c == 0) c = own(b, home) - own(a, home);
+            if (c == 0 && d != null) c = (b.getName().equals(d.getName()) ? 1 : 0) - (a.getName().equals(d.getName()) ? 1 : 0);
+            return c != 0 ? c : a.getName().compareTo(b.getName());
+        });
         return o;
     }
 
     String voices() {
-        JSONArray a = new JSONArray(); if (!ready) return "[]"; String last = ""; int n = 0;
-        for (Voice v : usable()) { String c = v.getLocale().getDisplayCountry(Locale.ENGLISH); if (c.isEmpty()) c = "English"; n = c.equals(last) ? n + 1 : 1; last = c; a.put(new JSONArray().put(v.getName()).put(c + " " + n)); }
+        JSONArray a = new JSONArray(); if (!ready) return "[]"; java.util.HashMap<String, Integer> seen = new java.util.HashMap<>();
+        for (Voice v : usable()) { String c = v.getLocale().getDisplayCountry(Locale.ENGLISH); if (c.isEmpty()) c = "English"; int n = seen.containsKey(c) ? seen.get(c) + 1 : 1; seen.put(c, n); a.put(new JSONArray().put(v.getName()).put(c + " " + n)); }
         return a.toString();
     }
 

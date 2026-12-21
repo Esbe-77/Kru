@@ -113,7 +113,7 @@ const COMBOS=[
 [8,'Turn and burn','c e S','The lead elbow turns your shoulders, and you just keep turning.'],
 [8,'Six limbs','j c k E N v','Hands, shin, elbow, knee and feet. The whole art in one breath.']
 ].map((x,i)=>({id:'c'+i,st:x[0],name:x[1],m:x[2].split(' '),why:x[3]}));
-const BURN=[['Switch kicks','Switch kicks. {R}, {L}, {R}, {L}. Don’t stop.',['{R}','{L}'],1150],['One-twos','One-twos, non-stop. Fast and light.',['One, two'],1000],['Teeps','Teeps. Knee up, push, every beep.',['Teep'],1500],['Knees','Knees into the bag. Swap legs, every beep.',['Knee'],900],['Rear kicks','{R} kicks, same leg, until the bell.',['Kick'],1400]];
+const BURN=[['Switch kicks','Switch kicks. {R}, {L}, {R}, {L}. Don’t stop.',['{R}','{L}'],1150,['K','k']],['One-twos','One-twos, non-stop. Fast and light.',['One, two'],1000,['j c']],['Teeps','Teeps. Knee up, push, every beep.',['Teep'],1500,['t']],['Knees','Knees into the bag. Swap legs, every beep.',['Knee'],900,['N','n']],['Rear kicks','{R} kicks, same leg, until the bell.',['Kick'],1400,['K']]];
 const REST=['Walk it off. In through the nose, out through the mouth.','Shake your arms out. Let the shoulders drop.','Slow breaths. Longer out than in.','Small sip of water if you need it. Keep moving your feet.'];
 const PRAISE=['Good.','That’s it.','Better.','Nice and sharp.','Keep that rhythm.','Lovely.'];
 const GENERAL=['Breathe out on every strike','Hands back to your face','Stay on the balls of your feet','Relax the shoulders','Reset your stance before the next one','Eyes on the middle of the bag','Don’t admire your work. Guard up'];
