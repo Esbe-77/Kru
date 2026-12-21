@@ -1,0 +1,6 @@
+# the signing key must never be published
+*.keystore
+*.pass
+*.idsig
+# private working notes
+CLAUDE.md
