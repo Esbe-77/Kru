@@ -5,14 +5,16 @@ const sides=(t,south)=>t.replace(/\{L\}/g,south?'right':'left').replace(/\{R\}/g
 // spoken in pairs, "Jab cross, hook low kick", so it has a beat instead of sounding like a shopping list
 function call(m,south){const w=[];for(let i=0;i<m.length;i++){if(m[i]==='j'&&m[i+1]==='j'){w.push('double jab');i++}else w.push(MOVES[m[i]][0])}let o='';w.forEach((x,i)=>o+=(i?(i%2?' ':', '):'')+x);return cap(sides(o,south))}
 const speak=s=>s?300+s.length*58:0; // about how long the voice takes, ms
-// you start hitting while the call is still being said, so part of the time is already used
-const room=(m,text)=>Math.max(420,[...m].reduce((t,x)=>t+MOVES[x][1],0)*.9+330-speak(text)*.28);
+// counted from when the voice stops, like a padholder who waits for you: hear it, throw it all, get your hands back.
+// A kick, knee or teep leaves you on one leg, so finishing on one takes longer to reset
+const LEG='KkLlHtTNnS',room=m=>[...m].reduce((t,x)=>t+MOVES[x][1],0)*1.05+420+(LEG.includes(m.at(-1))?300:120);
 const RESTS=['Rest','Good. Rest','Rest. Deep breaths'];
 const words=t=>t.split(' '),upto=(a,lv)=>a.slice(Math.max(0,lv-2),lv).flatMap(words);
-function round(S,n,N,used){const lv=S.level,mix=S.topic==='mix',it=[],x0=n===0?1.25:n>=N-1&&n?.88:n>=N/2?.94:1,len=()=>it.reduce((t,x)=>t+x.gap+speak(x.s),0);
+function round(S,n,N,used){const lv=S.level,mix=S.topic==='mix',it=[],x0=n===0?1.1:n>=N-1&&n?.88:n>=N/2?.94:1,len=()=>it.reduce((t,x)=>t+x.gap+speak(x.s),0);
  const all=Object.values(TOPICS),T=()=>mix?pick(all):TOPICS[S.topic];
+ if(n&&n===N-1)it.push({s:'Last round',gap:500,c:'',show:''});
  const say=(text,gap,o={})=>it.push({s:cap(sides(text,S.south)),gap:Math.round(gap*x0),c:o.c||'',show:o.c?'1':'',feed:o.d});
- const hit=(m,text)=>{text=text||call(m,S.south);say(text,room(m,text),{c:'x'})};
+ const hit=(m,text)=>{text=text||call(m,S.south);say(text,room(m),{c:'x'})};
  const fresh=(f,o,k)=>{let v,i=0;do v=f();while(JSON.stringify(v)===o[k]&&i++<8);o[k]=JSON.stringify(v);return v},was={};
  // something comes at you, you answer straight away
  const guard=()=>{const t=T(),[g,m]=fresh(()=>[pick([...t.g[lv-1]].filter(x=>x!==' ')),pick(upto(t.a,lv))],was,'g');say(call(g,S.south),260,{c:'x',d:1});hit(m)};
@@ -31,9 +33,9 @@ function round(S,n,N,used){const lv=S.level,mix=S.topic==='mix',it=[],x0=n===0?1
  const b=T().burn,F=[{s:'Last ten. '+cap(sides(b[0],S.south)),gap:150,c:'',show:''}];for(let k=0;k<30;k++)F.push({s:cap(b[1]),gap:b[2],c:'x',show:'1'});
  return{title:'Round '+(n+1),dur:S.len*1000,rest:S.rest*1000,items:it,fin:n?{at:13000,items:F}:null,ritems:n<N-1?[{s:pick(RESTS),gap:1000,c:'',show:''}]:[]}}
 function build(S){S={south:false,topic:'mix',level:1,rounds:6,len:180,rest:60,pace:1,...S};const used=new Set(),rounds=[];for(let n=0;n<S.rounds;n++)rounds.push(round(S,n,S.rounds,used));const t=TOPICS[S.topic];
- return{prep:12000,first:(t?t.n:'Mixed')+'. Gloves on.',rounds,pace:S.pace*(S.level===1?1.12:1)}}
+ return{prep:12000,first:(t?t.n:'Mixed')+'. Gloves on.',rounds,pace:S.pace*(S.level===1?1.06:1)}}
 // every line that can ever be said, so each one can be recorded (tools/voice.py)
-function lines(){const o=new Set(['Ten seconds.','Time. Good work.','Again','One more',...RESTS,'Mixed. Gloves on.']);for(const south of[false,true]){const T=t=>o.add(cap(sides(t,south)));for(const m of MOVE){T(m[1]);CUES.forEach(c=>T(m[1]+'. '+c))}
+function lines(){const o=new Set(['Last round','Ten seconds.','Time. Good work.','Again','One more',...RESTS,'Mixed. Gloves on.']);for(const south of[false,true]){const T=t=>o.add(cap(sides(t,south)));for(const m of MOVE){T(m[1]);CUES.forEach(c=>T(m[1]+'. '+c))}
  for(const t of Object.values(TOPICS)){o.add(t.n+'. Gloves on.');T('Last ten. '+cap(sides(t.burn[0],south)));T(t.burn[1]);for(const w of[...t.d.flat(),...t.a].flatMap(words))o.add(call(w,south));for(const c of(t.s.join('')+t.g.join('')).replace(/ /g,''))o.add(call(c,south))}}return[...o]}
 // flat text for the phone's background player
 const clean=s=>String(s||'').replace(/[\t\n\r]/g,' ');
