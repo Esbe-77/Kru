@@ -56,8 +56,8 @@ public class CoachService extends Service implements Core.Voice {
         session.setCallback(new MediaSession.Callback() {
             @Override public void onPlay() { if (core != null && core.paused) cmd("pause"); }
             @Override public void onPause() { if (core != null && !core.paused) cmd("pause"); }
-            @Override public void onSkipToNext() { cmd("skip"); }
-            @Override public void onSkipToPrevious() { cmd("again"); }
+            @Override public void onSkipToNext() { cmd("faster"); }
+            @Override public void onSkipToPrevious() { cmd("slower"); }
             @Override public void onStop() { cmd("stop"); }
         }, h);
     }
@@ -70,7 +70,7 @@ public class CoachService extends Service implements Core.Voice {
         if (Build.VERSION.SDK_INT >= 29) startForeground(1, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PLAYBACK); else startForeground(1, n);
         if (core == null) { finishUp(); return START_NOT_STICKY; }
         ending = 0; quiet = 0;
-        try { JSONObject o = new JSONObject(options); duck = o.optBoolean("music", true); speech.setup(o.optDouble("rate", 1), o.optString("voice", "")); } catch (JSONException e) { /* keep the defaults */ }
+        try { JSONObject o = new JSONObject(options); duck = o.optBoolean("music", true); speech.setup(o.optString("voice")); } catch (JSONException e) { /* keep the defaults */ }
         if (lock == null) { lock = getSystemService(PowerManager.class).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "kru:session"); lock.setReferenceCounted(false); }
         lock.acquire(3 * 60 * 60 * 1000L);
         if (!noisyOn) { IntentFilter f = new IntentFilter(AudioManager.ACTION_AUDIO_BECOMING_NOISY); if (Build.VERSION.SDK_INT >= 33) registerReceiver(noisy, f, Context.RECEIVER_NOT_EXPORTED); else registerReceiver(noisy, f); noisyOn = true; }
@@ -92,7 +92,7 @@ public class CoachService extends Service implements Core.Voice {
     private final Runnable tick = new Runnable() {
         @Override public void run() {
             long t = SystemClock.elapsedRealtime(); core.tick(t); state = core.state();
-            if (speech.busy()) quiet = t; else if (held && t - quiet > 900) { am.abandonAudioFocusRequest(focus); held = false; }
+            if (speech.busy() || core.phase.equals("round") && !core.paused) quiet = t; else if (held && t - quiet > 900) { am.abandonAudioFocusRequest(focus); held = false; }
             String k = core.phase + core.round + core.paused + (core.phase.equals("round") ? core.calls : 0);
             if (!k.equals(shown)) { shown = k; getSystemService(NotificationManager.class).notify(1, note()); }
             if (core.phase.equals("done")) { if (ending == 0) { ending = t; save(); } if (core.stopped || t - ending > 9000 || t - ending > 1500 && !speech.busy()) { finishUp(); return; } }
@@ -110,8 +110,8 @@ public class CoachService extends Service implements Core.Voice {
         String t = "Kru", s = "Getting ready";
         if (core != null) {
             Core.Round r = core.R.get(Math.min(core.round, core.R.size() - 1)); boolean in = core.phase.equals("round");
-            t = in ? "Round " + (core.round + 1) + " of " + core.R.size() + ": " + r.title : core.phase.equals("rest") ? "Rest" : core.phase.equals("done") ? "Session finished" : "Get ready";
-            s = core.paused ? "Paused" : in && core.cur != null && !core.cur.s.isEmpty() ? core.cur.s : core.phase.equals("rest") && core.round + 1 < core.R.size() ? "Next: " + core.R.get(core.round + 1).title : "Muay Thai coach";
+            t = in ? "Round " + (core.round + 1) + " of " + core.R.size() : core.phase.equals("rest") ? "Rest" : core.phase.equals("done") ? "Session finished" : "Get ready";
+            s = core.paused ? "Paused" : in && core.cur != null && !core.cur.s.isEmpty() ? core.cur.s : core.phase.equals("rest") && core.round + 1 < core.R.size() ? "Next: round " + (core.round + 2) : "Muay Thai coach";
         }
         boolean p = core != null && core.paused;
         session.setPlaybackState(new PlaybackState.Builder().setActions(PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_SKIP_TO_NEXT | PlaybackState.ACTION_SKIP_TO_PREVIOUS | PlaybackState.ACTION_STOP)
@@ -119,9 +119,9 @@ public class CoachService extends Service implements Core.Voice {
         session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_TITLE, t).putString(MediaMetadata.METADATA_KEY_ARTIST, s).build());
         PendingIntent open = PendingIntent.getActivity(this, 0, new Intent(this, MainActivity.class).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP), PendingIntent.FLAG_IMMUTABLE);
         return new Notification.Builder(this, "s").setSmallIcon(R.drawable.note).setContentTitle(t).setContentText(s).setContentIntent(open).setOngoing(true).setOnlyAlertOnce(true).setVisibility(Notification.VISIBILITY_PUBLIC)
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, R.drawable.prev), "Say again", act("again", 1)).build())
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, R.drawable.prev), "Slower", act("slower", 1)).build())
             .addAction(new Notification.Action.Builder(Icon.createWithResource(this, p ? R.drawable.play : R.drawable.pause), p ? "Carry on" : "Pause", act("pause", 2)).build())
-            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, R.drawable.next), "Skip combo", act("skip", 3)).build())
+            .addAction(new Notification.Action.Builder(Icon.createWithResource(this, R.drawable.next), "Faster", act("faster", 3)).build())
             .setStyle(new Notification.MediaStyle().setMediaSession(session.getSessionToken()).setShowActionsInCompactView(0, 1, 2)).build();
     }
 

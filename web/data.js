@@ -1,120 +1,24 @@
-/* Everything the coach knows. {L} = lead side, {R} = rear side; they turn into left/right for your stance.
-   Move: n = what is called, f = full name, th = Thai name (romanised), s = side (l lead, r rear, '' both), ms = time to do it,
-   cat, how = steps, cue = short calls between reps, miss = usual mistake. */
+/* What the padholder can call. {L} = lead side, {R} = rear side; they become left/right for your stance.
+   MOVES: [what is called, ms to do it, what it means] */
 const MOVES={
-j:{n:'jab',f:'Jab',th:'mat na',s:'l',ms:330,cat:'Punches',how:['From your guard, send the {L} hand straight out.','Turn the knuckles up at the end, and let the {L} shoulder cover your chin.','Bring it back along the same line, to your face.'],cue:['Snap the jab back to your face','Shoulder covers the chin','Step with it, don’t lean'],miss:'Dropping the hand on the way back. It should come home as fast as it left.'},
-c:{n:'cross',f:'Cross',th:'mat trong',s:'r',ms:350,cat:'Punches',how:['Turn the {R} heel out and push from the floor.','Let the hip, then the shoulder, carry the {R} hand straight down the middle.','Keep the {L} hand on your cheek the whole time.'],cue:['Turn the back heel','{L} hand stays home on the cross','Hip first, then the hand'],miss:'Punching with the arm only. If the back heel hasn’t moved, the hip hasn’t either.'},
-h:{n:'{L} hook',f:'Lead hook',th:'mat wiang san',s:'l',ms:370,cat:'Punches',how:['Load your weight on the {L} leg.','Lift the elbow level with the fist and turn the {L} foot and hip together.','Stop the fist at the middle of the bag. Don’t chase it round.'],cue:['Elbow up behind the hook','Turn the {L} foot with the hook','Short hook, tight arc'],miss:'Reaching. A hook is a close punch, so step in if you can’t touch with a bent arm.'},
-b:{n:'{L} body hook',f:'Lead body hook',th:'mat tawad',s:'l',ms:390,cat:'Punches',how:['Bend the knees to get down there. Don’t bend over.','Turn the hip and dig the {L} fist into the side of the bag at rib height.','{R} hand stays glued to your chin.'],cue:['Bend the knees, not the back','Other hand glued to your chin','Dig it in under the ribs'],miss:'Leaning over at the waist. In Muay Thai, a dropped head meets a knee.'},
-u:{n:'{L} uppercut',f:'Lead uppercut',th:'mat ngat',s:'l',ms:370,cat:'Punches',how:['Dip a little on the {L} side.','Drive up through the {L} leg with the palm facing you.','Stop at chin height.'],cue:['Drive it from the legs','Keep the uppercut tight','Palm faces you'],miss:'Dropping the hand to the hip to wind up. It leaves your jaw open.'},
-U:{n:'{R} uppercut',f:'Rear uppercut',th:'mat ngat',s:'r',ms:380,cat:'Punches',how:['Bend the knees and turn the {R} hip in.','Drive up with the palm facing you.','{L} hand stays high.'],cue:['Legs drive the uppercut','Don’t wind up','Turn the hip through'],miss:'Throwing it from too far away. This one lives at elbow range.'},
-M:{n:'superman punch',f:'Superman punch',th:'kradot chok',s:'r',ms:850,cat:'Punches',how:['Lift the {R} knee as if you’re about to kick.','Push off the {L} leg and kick the {R} leg back behind you.','Throw the cross as the leg goes back. Land in your stance.'],cue:['Sell the kick first','Leg goes back, hand goes forward','Land in your stance'],miss:'Jumping up instead of forward.'},
-e:{n:'{L} elbow',f:'Lead elbow',th:'sok tat',s:'l',ms:400,cat:'Elbows',how:['Step close. Elbows start where hooks end.','Relax the hand, lift the {L} elbow to shoulder height and turn the hip.','Slice across with the point of the elbow.'],cue:['Get close for the elbow','Loose hand, sharp elbow','Cut across, don’t push'],miss:'Throwing it from punching range. If you can jab it, you’re too far away.'},
-E:{n:'{R} elbow',f:'Rear elbow',th:'sok tat',s:'r',ms:420,cat:'Elbows',how:['Step in and turn the {R} heel, the same as a cross.','Fold the arm and bring the elbow across at shoulder height.','{L} hand guards your face.'],cue:['Same hip as the cross','Fold the arm tight','Guard the face with the other hand'],miss:'Swinging the arm without the hip.'},
-V:{n:'{R} up elbow',f:'Rear uppercut elbow',th:'sok ngat',s:'r',ms:430,cat:'Elbows',how:['Bend the knees and fold the {R} arm, hand by your ear.','Drive the elbow straight up the middle.','Finish with the elbow pointing at the ceiling.'],cue:['Up through the middle','Brush your ear with the glove','Legs lift the elbow'],miss:'Letting it drift outside. It has to split the guard.'},
-S:{n:'spinning elbow',f:'Spinning elbow',th:'sok klap',s:'r',ms:900,cat:'Elbows',how:['Step the {L} foot across to the {R}.','Look over your {R} shoulder and find the bag first.','Turn, and let the back of the {R} elbow land last.'],cue:['Look before you land it','Step across first','Elbow lands last'],miss:'Spinning blind. Eyes first, elbow second.'},
-K:{n:'{R} kick',f:'Rear body kick',th:'te tat',s:'r',ms:780,cat:'Kicks',how:['Take a small step out with the {L} foot, toes turned out.','Rise on the ball of that foot, turn the hip over, and swing the whole leg like a bat.','Land with the shin. Swing the {R} arm down, with the {L} hand high.'],cue:['Shin, not foot','Turn the standing foot','Hip over, right through the bag','{L} hand up when you kick'],miss:'Not turning the standing foot. It robs the kick and twists your knee.'},
-k:{n:'{L} kick',f:'Lead body kick, with a switch',th:'te tat',s:'l',ms:850,cat:'Kicks',how:['Switch your feet quickly: {L} foot back, {R} foot forward.','Use the bounce to swing the {L} shin straight through.','Swing the {L} arm down, {R} hand high. Switch back as you land.'],cue:['Small switch, big hip','Shin through the bag','{R} hand up on that kick'],miss:'Jumping high on the switch. Skim the floor.'},
-L:{n:'{R} low kick',f:'Rear low kick',th:'te ka',s:'r',ms:680,cat:'Kicks',how:['Step out with the {L} foot.','Turn the hip over and chop the {R} shin down into the bag at thigh height.','Keep both hands up. You’re in punching range.'],cue:['Chop down into the thigh','Hands up on the low kick','Step out first'],miss:'Kicking flat with the foot. Use the lower shin and turn the hip over.'},
-l:{n:'inside low kick',f:'Lead inside low kick',th:'te ka',s:'l',ms:560,cat:'Kicks',how:['Shift your weight onto the {R} leg.','Flick the {L} shin up to the inside of the thigh, low on the bag.','Put it straight back down, ready to punch.'],cue:['Quick, like a jab with the leg','Straight back down','Don’t lean back on it'],miss:'Loading it up. It’s a nuisance kick that opens the door for the hands.'},
-H:{n:'{R} high kick',f:'Rear high kick',th:'te kan ko',s:'r',ms:850,cat:'Kicks',how:['The same step and turn as the body kick.','Drive the hip further and lean off slightly to let the leg rise.','Kick only as high as you can with good balance.'],cue:['Same start as the body kick','Balance before height','Turn the foot all the way'],miss:'Chasing height with a straight, stiff leg. Shoulder height done well beats head height done badly.'},
-t:{n:'teep',f:'Lead teep',th:'thip trong',s:'l',ms:680,cat:'Teeps',how:['Lift the {L} knee up in front of you.','Push the hip forward and drive the ball of the foot into the middle of the bag.','Snap it back. Don’t fall in after it.'],cue:['Knee up first, then push','Push with the hip','Snap it back, stay tall'],miss:'Swinging a straight leg up. Without the knee lift, it’s a tap.'},
-T:{n:'{R} teep',f:'Rear teep',th:'thip trong',s:'r',ms:760,cat:'Teeps',how:['Bring the {R} knee up through the middle.','Drive the hip and the ball of the foot straight through.','Bring the foot back to your stance.'],cue:['Knee to chest, then drive','Straight line, no swing','Come back to stance'],miss:'Letting the hands drop for balance.'},
-N:{n:'{R} knee',f:'Rear knee',th:'khao trong',s:'r',ms:620,cat:'Knees',how:['Step the {L} foot in and rise onto the ball of it.','Drive the {R} knee forward and up, toes pointing down.','Push the hips through and lean back a touch.'],cue:['Hips through the knee','Toes down','Up on the ball of the foot'],miss:'Lifting the knee without the hips. It should spear forward.'},
-n:{n:'{L} knee',f:'Lead knee, with a switch',th:'khao trong',s:'l',ms:680,cat:'Knees',how:['Switch your feet quickly.','Drive the {L} knee forward and up through the bag.','Guard stays high, then step back to stance.'],cue:['Switch, then spear it','Hips forward','Hands high on the knee'],miss:'Leaning in with your face. Hips go forward, head stays back.'},
-g:{n:'grab the clinch',f:'Clinch grip',th:'chap kho',s:'',ms:800,cat:'Clinch',how:['Step in behind your long guard.','Clamp both hands behind the top of the bag, palm over hand. Never lace your fingers.','Squeeze the elbows in and stand tall, hips close.'],cue:['Elbows in, squeeze','Stand tall, hips in','Pull it onto the knee'],miss:'Bending forward. Tall and close is strong.'},
-C:{n:'check {L}',f:'Lead check',th:'',s:'l',ms:560,cat:'Defence',how:['Shift your weight to the {R} leg.','Lift the {L} knee up and out, to touch or nearly touch your elbow. Pull the toes up.','Put it straight back down, ready to hit.'],cue:['Knee meets elbow','Toes up, shin out','Put it down and answer'],miss:'Reaching down with the hand. Let the shin do it and keep the guard up.'},
-X:{n:'check {R}',f:'Rear check',th:'',s:'r',ms:580,cat:'Defence',how:['Put your weight on the {L} leg.','Lift the {R} knee up and out to the elbow, toes up.','Set it back behind you. Don’t let it fall forward.'],cue:['Stand tall on the check','Close the gap, knee to elbow','Back to stance'],miss:'Leaning back. Stay tall or the next kick sweeps you.'},
-G:{n:'high guard',f:'High guard',th:'',s:'',ms:520,cat:'Defence',how:['Gloves to the top of your forehead, elbows in.','Tuck the chin and tense the arms.','Look through the gap between your gloves.'],cue:['Gloves tight to the head','Eyes open behind the guard','Cover, then hit back'],miss:'Closing your eyes or pushing the gloves out to meet the punch.'},
-F:{n:'long guard',f:'Long guard',th:'',s:'',ms:560,cat:'Defence',how:['Reach the {L} arm straight out, palm on the bag, shoulder to chin.','Fold the {R} forearm across your face.','Brace on the back leg. It’s a wall, not a push.'],cue:['{L} arm long, shoulder up','{R} forearm protects the face','Frame, then fire'],miss:'A bent front arm. It folds as soon as they walk in.'},
-B:{n:'lean back',f:'Lean back',th:'',s:'',ms:600,cat:'Defence',how:['Sit your weight on the {R} leg.','Take your head back just past range. Chin stays down, hands stay up.','Come straight back with a strike.'],cue:['Small lean, weight on the back leg','Hands stay up','Lean and answer'],miss:'Leaning so far you can’t hit back, or leaning with your weight stuck on the front leg.'},
-P:{n:'parry',f:'Parry the jab',th:'',s:'r',ms:430,cat:'Defence',how:['See the jab come.','Pat it down and across with the {R} palm. A few inches is plenty.','Hand goes straight back to your face.'],cue:['Small pat, no swipe','Back to the face','Parry and go'],miss:'Reaching out for it. Let it come to you.'},
-O:{n:'scoop the teep',f:'Scoop the teep',th:'',s:'l',ms:620,cat:'Defence',how:['Take a half step back as the foot comes.','Scoop under the heel with the {L} hand and sweep it across you.','Their side is open now, so hit it.'],cue:['Step back, then sweep','Keep the other hand high','Punish it straight away'],miss:'Standing still and trying to catch it with your stomach.'},
-R:{n:'step out',f:'Step back out',th:'',s:'',ms:520,cat:'Footwork',how:['Push off the {L} foot.','{R} foot moves first, {L} foot follows.','Land in the same stance you left.'],cue:['Back foot first','Same stance when you land','Hands up on the way out'],miss:'Feet coming together. That’s when you get knocked over.'},
-v:{n:'pivot {L}',f:'Pivot to the lead side',th:'',s:'',ms:720,cat:'Footwork',how:['Put a small step out to the {L} with the {L} foot.','Spin on the ball of it and swing the {R} foot round behind you.','Face the bag from its side, hands up.'],cue:['Small step, then spin','Swing the back leg round','Finish facing the bag'],miss:'Crossing your feet. The front foot is the hinge and the back foot swings.'},
-a:{n:'angle {R}',f:'Angle step to the rear side',th:'',s:'',ms:640,cat:'Footwork',how:['Step the {R} foot out to the {R}, and forward a touch.','Let the {L} foot follow and turn to face the bag.','You’re now off the middle line. Hit from there.'],cue:['Off the line, then hit','Turn to face it','Feet stay apart'],miss:'Moving in a straight line backwards. Go round, not away.'},
-f:{n:'fake the jab',f:'Jab feint',th:'',s:'l',ms:380,cat:'Footwork',how:['Start the jab: shoulder, foot and eyes.','Stop it halfway.','Fire the real thing as they react.'],cue:['Sell it with the shoulder','Fake, then fire','Half a jab, whole intention'],miss:'A lazy fake. If it doesn’t look like your jab, nobody buys it.'}
+j:['jab',330,'Lead hand, straight'],c:['cross',350,'Rear hand, straight'],h:['hook',370,'Lead hook to the head'],b:['body hook',390,'Lead hook to the ribs. Bend the knees'],u:['uppercut',370,'Lead uppercut'],U:['{R} uppercut',380,'Rear uppercut'],r:['overhand',420,'Rear hand, looping over the top'],
+e:['{L} elbow',400,'Lead elbow, across'],E:['{R} elbow',420,'Rear elbow, across'],V:['up elbow',430,'Rear elbow, straight up the middle'],S:['spinning elbow',950,'Step across, look, then turn. Rear elbow lands'],
+K:['{R} kick',780,'Rear kick to the body, with the shin'],k:['{L} kick',850,'Switch your feet, lead kick to the body'],L:['low kick',680,'Rear kick to the thigh'],l:['inside kick',560,'Lead kick to the inside of the thigh'],H:['high kick',850,'Rear kick to the head'],
+t:['teep',650,'Lead push kick'],T:['{R} teep',720,'Rear push kick'],N:['{R} knee',620,'Rear knee, straight in'],n:['{L} knee',680,'Switch your feet, lead knee'],g:['clinch',800,'Both hands behind the bag, elbows in'],
+C:['check {L}',500,'Lift the {L} shin, toes up'],X:['check {R}',520,'Lift the {R} shin, toes up'],G:['cover',450,'Both gloves to your forehead, elbows in'],F:['long guard',500,'Lead palm on the bag, chin behind the shoulder'],B:['lean back',520,'Weight on the back leg, hands up'],P:['parry',400,'Rear hand taps a jab aside'],s:['slip',380,'Head just off the centre line, knees soft'],
+v:['pivot {L}',700,'Step the lead foot out and swing round to the {L}'],a:['angle {R}',640,'Step off to the {R}, still facing the bag'],R:['step out',520,'Back foot first, out of range'],i:['step in',420,'Front foot first, into range']
 };
-// what the opponent does, for reaction rounds. The defence is yours to remember.
-const FEED={C:'Kick, your {L} side!',X:'Kick, your {R} side!',G:'Punches!',F:'He’s rushing you!',B:'High kick!',P:'Jab!',O:'Teep!'};
-const STAGES=[
- ['Stand and strike','Guard, jab, cross, teep, rear kick, and your first check.'],
- ['Hooks and low kicks','The bread and butter. Hands up top, shin down below.'],
- ['Both legs, both guards','The switch kick, long guard, and the pivot that gets you off the line.'],
- ['Elbows and knees','Close the distance and use the other four limbs.'],
- ['Make them pay','Parry, scoop, lean, and answer before they’ve reset.'],
- ['Angles and levels','Body, legs, head. Move round the bag and hit it where it isn’t looking.'],
- ['Clinch and deception','Fakes, frames and the fight inside.'],
- ['Put it all together','Long phrases with defence in the middle, as fights really go.']];
-// stage, name, moves, why it works
-const COMBOS=[
-[1,'One-two','j c','The jab measures and blinds. The cross goes down the hole it made.'],
-[1,'Knock, knock, who’s there','j j c','The second jab catches them resetting from the first, so the cross lands on someone standing still.'],
-[1,'Jab and kick','j K','The jab brings their hands up. The ribs are then yours.'],
-[1,'In and out','j c R','Hitting is half of it. Leave before the answer comes.'],
-[1,'Push and punch','t c','The teep knocks them upright. Your foot lands forward, so the cross is already loaded.'],
-[1,'Check and cross','C c','Their leg is still in the air when the cross gets there.'],
-[1,'Check and kick','C K','The oldest answer in the sport. Your checking foot lands and you kick straight off it.'],
-[1,'Teep and kick','t K','Push them back, then kick them as they walk in again.'],
-[2,'Three piece','j c h','Cross turns you one way, hook turns you back. Each punch loads the next.'],
-[2,'Dutch classic','j c h L','The hook pulls their weight onto the front leg. Then you kick that leg.'],
-[2,'Jab and chop','j L','Eyes up, shin down. Quick, cheap and hard to see.'],
-[2,'Short Dutch','c h L','No jab to warn them. Good when you’re already close.'],
-[2,'Three and a kick','j c h K','The hook opens the elbow on their far side, and the kick fills the gap.'],
-[2,'Four straight up','j c h c','Keep going after the third punch. Most people stop defending there.'],
-[2,'Cover and cash in','G c h L','Let their punches finish, then answer while their hands are still out.'],
-[2,'Check and Dutch','C c h L','Check, put the foot down, and go forward with three of your own.'],
-[3,'Cross switch','c k','The cross leaves your weight on the lead side. The switch sends it back through the ribs on the other side.'],
-[3,'One-two switch','j c k','Everyone expects the rear kick after a one-two. Give them the other one.'],
-[3,'Frame and kick','F K','The long arm stops them walking in and measures the kick.'],
-[3,'Other side check','X k','They kicked your back side. Set the foot down and kick theirs.'],
-[3,'Hook and vanish','j c h v','You pivot behind the hook, so their counter hits where you were.'],
-[3,'Pivot and chop','h v L','Turn the corner, then kick the leg they haven’t moved yet.'],
-[3,'Switch and cross','j c k c','As the kicking leg lands back, your weight is falling into the cross.'],
-[3,'Cover and switch','G c k','Guard, one hard straight, then the kick on the open side.'],
-[4,'One-two knee','j c n','The cross carries you in. The switch knee meets them at the middle.'],
-[4,'Hook and knee','h N','The hook folds them towards your knee.'],
-[4,'One-two elbow','j c e','Your cross ends exactly where an elbow starts.'],
-[4,'Hook and slice','c h E','Three hits, each one shorter than the last, as you close in.'],
-[4,'Frame and knee','F N','They push into your long arm. Let them, and put a knee in the way.'],
-[4,'Cross, elbow, knee','c e N','Head, head, then body while their hands are high.'],
-[4,'Out of the shell','G e E','From a high guard your elbows are already up there. Use them.'],
-[4,'Check, hands, knee','C c h N','Defence, then hands, then the finish in the middle.'],
-[5,'Lean and punish','B K','Their high kick misses and leaves them side-on. Kick the back of it.'],
-[5,'Parry and pay','P c h','The parry turns their shoulder in, and the cross goes over the top.'],
-[5,'Scoop and kick','O K','Sweeping the teep turns them round. Kick what you see.'],
-[5,'Check, kick, check','C K C','They will kick back. Be ready before they do.'],
-[5,'Jab, back leg teep','j T','The jab hides a push that can fold someone.'],
-[5,'Lean, cross, switch','B c k','Come back off the lean with your weight, then switch sides.'],
-[5,'Parry and switch','P c k','Small defence, big offence.'],
-[5,'Scoop and Dutch','O c h L','They land badly from the teep. Give them three things to worry about.'],
-[6,'Up and down','j c b L','Head, head, ribs, leg. Every level in two seconds.'],
-[6,'Through the middle','j U h','The guard closes for the jab. Go up between the gloves, then round them.'],
-[6,'Up the stairs','c u c k','The uppercut lifts the chin for the second cross.'],
-[6,'Inside, then hands','l c h','The inside kick breaks their stance. Punch while they fix it.'],
-[6,'Off the line','j a c h','Jab, step off the middle, and the cross comes from where they aren’t looking.'],
-[6,'Body, head, leg','b h L','Two hooks from the same hand. The first one drops the elbow for the second.'],
-[6,'Hide the high kick','c h H','The hook blinds them on one side. The high kick comes up the other.'],
-[6,'Turn the corner','j c h v K','The hook covers the pivot. The kick comes from a new direction.'],
-[7,'Fake and kick','f K','They parry a jab that isn’t there and leave their ribs open.'],
-[7,'Fake, cross, switch','f c k','One lie and two truths.'],
-[7,'Frame, grab, knee','F g N','The frame turns into the clinch. Don’t let go between the two.'],
-[7,'Knees in the clinch','g N n N','Pull the bag onto each knee. Stay tall and change your feet.'],
-[7,'Split the guard','F V e','Frame, up the middle, then across the top.'],
-[7,'Elbow and exit','h E v','Do your damage up close, then leave by the side door.'],
-[7,'Fake low, go high','f l c h','Three levels of nonsense before the cross arrives.'],
-[7,'Into the pocket','j c g n E','Punch in, grab, knee, and slice on the way out.'],
-[8,'Dutch, check, kick','j c h L C K','You low kick, they kick back. You knew they would.'],
-[8,'Check and chase','C c h K t','Finish with the teep so they can’t come straight back.'],
-[8,'Frame and flow','F K c k','The kick lands, and the cross goes as the foot comes down. Then the other leg.'],
-[8,'Scoop and stay busy','O K C c h L','Defend, hit, defend, hit. Never just one or the other.'],
-[8,'Lean, kick, knee, gone','B K F N v','Long, then close, then gone.'],
-[8,'Superman and chop','M h L','The knee lift looks like a kick. It’s a punch. Then it’s a kick.'],
-[8,'Turn and burn','c e S','The lead elbow turns your shoulders, and you just keep turning.'],
-[8,'Six limbs','j c k E N v','Hands, shin, elbow, knee and feet. The whole art in one breath.']
-].map((x,i)=>({id:'c'+i,st:x[0],name:x[1],m:x[2].split(' '),why:x[3]}));
-const BURN=[['Switch kicks','Switch kicks. {R}, {L}, {R}, {L}. Don’t stop.',['{R}','{L}'],1150,['K','k']],['One-twos','One-twos, non-stop. Fast and light.',['One, two'],1000,['j c']],['Teeps','Teeps. Knee up, push, every beep.',['Teep'],1500,['t']],['Knees','Knees into the bag. Swap legs, every beep.',['Knee'],900,['N','n']],['Rear kicks','{R} kicks, same leg, until the bell.',['Kick'],1400,['K']]];
-const REST=['Walk it off. In through the nose, out through the mouth.','Shake your arms out. Let the shoulders drop.','Slow breaths. Longer out than in.','Small sip of water if you need it. Keep moving your feet.'];
-const PRAISE=['Good.','That’s it.','Better.','Nice and sharp.','Keep that rhythm.','Lovely.'];
-const GENERAL=['Breathe out on every strike','Hands back to your face','Stay on the balls of your feet','Relax the shoulders','Reset your stance before the next one','Eyes on the middle of the bag','Don’t admire your work. Guard up'];
-if(typeof module!=='undefined')module.exports={MOVES,COMBOS,FEED,STAGES,BURN,REST,PRAISE,GENERAL};
+/* TOPICS. d = phrases that grow, by level (small,bigger,biggest). s = quick singles. a = what you answer with after defending. burn = last ten seconds. */
+const TOPICS={
+boxing:{n:'Boxing',d:[['jc jch jchc','jj jjc','jc jcb','j jc jcjc','ch jch','jj jjch'],['jch jchc jchch','jcb jcbh','jcU jcUh','cu cuc','jbc jbch','jch jchb','cr hcr'],['jcu jcuc jcuch','jcbh jcbhc','cUhc','jch jchch jchchc','bh bhc jbhc','uch uchb','jjch jjchbh']],s:['jjc jjj ccc','hch jbh','chc uUh'],a:['c jc ch','ch hc jch','chc Uh hch'],g:['G C','GPs','GPsGs'],burn:['Straight punches','one two',450]},
+kicks:{n:'Kicks',d:[['K jK jcK','L cL jcL','K cK','jL jcL'],['k ck jck','ch chK jchK','l lc lcL','hL chL jchL','LK jcLK'],['kK ckK','jcl jclK','chH jchH','LL cLL chLL','lK lcK','Lk hLk']],s:['KK LL KLK','kK LLK lL','kKk LLH KKK'],a:['K L cK','k cK chL','kK chL cH'],g:['CB','CXBG','CXBF'],burn:['{R} kicks','kick',750]},
+teeps:{n:'Teeps',d:[['t tc','t tK','jt jct','tj tjc tjcK'],['T jT jcT','tT tTc','tcL','cht chtK','t tch tchL'],['tt ttK','jT jTk','tTK','chT jchT','tk tkc','tc tcht']],s:['tt ttt tKt','tT tTt TT','tTt TtT ttT'],a:['t tc','T tK tc','Tc tTc tk'],g:['CB','CBGX','XBFG'],burn:['Teeps','push',850]},
+elbows:{n:'Elbows',d:[['e je jce','E eE','cE jcE','je jeE'],['ce ceE','hE chE','eE eEe jceE','jcE jcEh','V eV ceV'],['hEe chEe','eV eVe jceVe','jcS ceS','EhE cEhE','GeE GeEV','chE chEV']],s:['eE ee','eEe EeE','eEV eEeE'],a:['e E','eE cE','eEe Ee VeE'],g:['G','GPF','GPFs'],burn:['Elbows','elbow',480]},
+knees:{n:'Knees and clinch',d:[['N jN jcN','cN','N NN','gN gNN'],['n jcn','hN chN','gN gNn gNnN','cn cnN','eN jceN'],['gNnN gNnNE','jchN jchNe','nN cnNE','ceN ceNn','gNN gNNEv']],s:['NN NNN','nN NnN','NnNn NNn'],a:['N cN','n hN','nN eN EnN'],g:['GC','GFC','FGX'],burn:['Knees','knee',500]},
+defence:{n:'Defence',more:1,d:[['jc jcK','jcG jcGc','cL cLC','KC KCc'],['jchG jchGh','jcP jcPc','chL chLC','cKX cKXk','jcB jcBK'],['jchs jchsc','chLC chLCK','jcGch jcGchL','kX kXk','jcPch jcPchB']],s:['CC GG CG','CX PG BG','CXC GsP XGC'],a:['c K jc','ch cK k','chL kK Eh'],g:['CGB','CXGBP','CXGBPFs'],burn:['{R} kicks','kick',750]},
+footwork:{n:'Footwork',feet:1,d:[['jcR jcRj','ij ijc ijcR','jcv','KR jKR'],['jcv jcvK','jca jcac','chv chvL','itc itcR','jchR jchRt'],['jchvK','jcacv','chLa chLac','ijchR ijchRt','cha chachv']],s:['jRj ijR','jvj jaj','jvc jac ivj'],a:['jcR cR','cv ca','chv kR'],g:['CB','CXBG','CXBs'],burn:['Straight punches','one two',450]}
+};
+/* footwork between exchanges: [level, call, ms] */
+const MOVE=[[1,'Circle {L}',2500],[1,'Circle {R}',2500],[1,'Step out',1400],[1,'Step out. Step in',1600],[2,'Pivot {L}',1400],[2,'Angle {R}',1400],[3,'Pivot {L}. Pivot {R}',1700]];
+const CUES=['Hands up','Breathe','Stay light','Chin down','Shoulders loose'];
+if(typeof module!=='undefined')module.exports={MOVES,TOPICS,MOVE,CUES};

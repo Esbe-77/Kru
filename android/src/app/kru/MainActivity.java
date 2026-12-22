@@ -24,11 +24,11 @@ public class MainActivity extends Activity {
 
     @Override protected void onCreate(Bundle b) {
         super.onCreate(b); Speech.get(this);
-        web = new WebView(this); web.setBackgroundColor(Color.rgb(16, 21, 27)); web.setOverScrollMode(WebView.OVER_SCROLL_NEVER); web.setVerticalScrollBarEnabled(false);
+        web = new WebView(this); web.setBackgroundColor(Color.rgb(14, 15, 17)); web.setOverScrollMode(WebView.OVER_SCROLL_NEVER); web.setVerticalScrollBarEnabled(false);
         web.getSettings().setJavaScriptEnabled(true); web.getSettings().setDomStorageEnabled(true); web.getSettings().setTextZoom(100);
         web.setWebViewClient(new WebViewClient() { @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) { return true; } });
         web.addJavascriptInterface(new Phone(), "Phone");
-        FrameLayout f = new FrameLayout(this); f.setBackgroundColor(Color.rgb(11, 15, 20)); f.addView(web);
+        FrameLayout f = new FrameLayout(this); f.setBackgroundColor(Color.rgb(14, 15, 17)); f.addView(web);
         f.setOnApplyWindowInsetsListener((v, in) -> {
             if (Build.VERSION.SDK_INT >= 30) { Insets i = in.getInsets(WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout()); v.setPadding(i.left, i.top, i.right, i.bottom); return WindowInsets.CONSUMED; }
             v.setPadding(in.getSystemWindowInsetLeft(), in.getSystemWindowInsetTop(), in.getSystemWindowInsetRight(), in.getSystemWindowInsetBottom()); return in.consumeSystemWindowInsets();
@@ -57,10 +57,8 @@ public class MainActivity extends Activity {
         @JavascriptInterface public void cmd(String c) { CoachService s = CoachService.now; if (s != null) s.cmd(c); }
         @JavascriptInterface public String state() { String s = CoachService.state; return s.isEmpty() ? getSharedPreferences("kru", MODE_PRIVATE).getString("end", "") : s; }
         @JavascriptInterface public void clear() { CoachService.state = ""; getSharedPreferences("kru", MODE_PRIVATE).edit().remove("end").apply(); awake(false); }
-        @JavascriptInterface public boolean mute() { return Speech.get(MainActivity.this).failed; }
-        @JavascriptInterface public String voices() { return Speech.get(MainActivity.this).voices(); }
         @JavascriptInterface public void test(String s, String options) {
-            try { JSONObject o = new JSONObject(options); Speech.get(MainActivity.this).setup(o.optDouble("rate", 1), o.optString("voice", "")); } catch (JSONException e) { /* keep what it had */ }
+            try { JSONObject o = new JSONObject(options); Speech.get(MainActivity.this).setup(o.optString("voice")); } catch (JSONException e) { /* keep what it had */ }
             Speech.get(MainActivity.this).say(s);
         }
     }

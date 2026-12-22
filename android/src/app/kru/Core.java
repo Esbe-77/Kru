@@ -35,7 +35,7 @@ public class Core {
         if (!begun) { begun = true; v.say(first); }
         left -= dt; boolean in = phase.equals("round"); if (in) work += dt; int s = (int) Math.ceil(left / 1000);
         if (!in && s <= 3 && s > 0 && s < mark) { mark = s; v.snd("tick"); }
-        if (phase.equals("rest") && s <= 10 && mark > 10) { mark = 10; list = null; v.stop(); v.say("Ten seconds. Hands up."); }
+        if (phase.equals("rest") && s <= 10 && mark > 10) { mark = 10; list = null; v.stop(); v.say("Ten seconds."); }
         if (in && s <= 10 && mark > 10) { mark = 10; v.snd("sticks"); }
         if (left <= 0) { turn(); return; }
         feed(dt);
@@ -45,7 +45,7 @@ public class Core {
         v.stop(); mark = 99; st = "idle"; cur = null; i = -1; Round r = R.get(round);
         if (phase.equals("round")) {
             v.snd("end");
-            if (round == R.size() - 1) { phase = "done"; left = 0; v.say("That’s the session. Well done. Take the gloves off and tell me how it went."); return; }
+            if (round == R.size() - 1) { phase = "done"; left = 0; v.say("Time. Good work."); return; }
             if (r.rest > 0) { phase = "rest"; left = r.rest; list = r.Q; wait = 1500; st = "gap"; return; }
             round++;
         } else if (phase.equals("rest")) round++;

@@ -11,20 +11,19 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
-import org.json.JSONArray;
 
-/** The phone's own text to speech, shared by the screen and the background service. */
+/** The coach's voice, shared by the screen and the background service: recorded lines first, the phone's own speech for anything that was never recorded. */
 class Speech {
     static final AudioAttributes ATTR = new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA).setContentType(AudioAttributes.CONTENT_TYPE_SPEECH).build();
     private static Speech one;
     static synchronized Speech get(Context c) { if (one == null || one.failed) one = new Speech(c.getApplicationContext()); return one; }
 
-    private final TextToSpeech tts;
+    private final TextToSpeech tts; private final Clips clips = new Clips(); private final Context app;
     private volatile boolean ready, busy; volatile boolean failed;
     private volatile int id = 0;
-    private String waiting, voice = ""; private float rate = 1;
+    private String waiting;
 
-    private Speech(Context c) { tts = new TextToSpeech(c, this::init); }
+    private Speech(Context c) { app = c; tts = new TextToSpeech(c, this::init); }
 
     private synchronized void init(int status) {
         if (status != TextToSpeech.SUCCESS) { failed = true; busy = false; return; }
@@ -40,13 +39,12 @@ class Speech {
         if (waiting != null) { String s = waiting; waiting = null; say(s); }
     }
 
-    synchronized void setup(double r, String v) { rate = (float) r; voice = v == null ? "" : v; if (ready) apply(); }
+    synchronized void setup(String v) { clips.load(app.getAssets(), v); }
 
     private void apply() {
         try {
-            tts.setSpeechRate(rate); tts.setPitch(.96f); Voice pick = null; List<Voice> all = usable();
-            if (!voice.isEmpty()) for (Voice v : all) if (v.getName().equals(voice)) pick = v;
-            if (pick == null && !all.isEmpty()) pick = all.get(0);
+            tts.setSpeechRate(1.1f); Voice pick = null; List<Voice> all = usable();
+            if (!all.isEmpty()) pick = all.get(0);
             if (pick != null) tts.setVoice(pick);
             else {
                 Locale d = Locale.getDefault(); if (!d.getLanguage().equals("en")) d = Locale.UK;
@@ -72,18 +70,12 @@ class Speech {
         return o;
     }
 
-    String voices() {
-        JSONArray a = new JSONArray(); if (!ready) return "[]"; java.util.HashMap<String, Integer> seen = new java.util.HashMap<>();
-        for (Voice v : usable()) { String c = v.getLocale().getDisplayCountry(Locale.ENGLISH); if (c.isEmpty()) c = "English"; int n = seen.containsKey(c) ? seen.get(c) + 1 : 1; seen.put(c, n); a.put(new JSONArray().put(v.getName()).put(c + " " + n)); }
-        return a.toString();
-    }
-
     synchronized void say(String s) {
-        if (failed) return;
+        stop(); if (clips.play(s, ATTR) || failed) return;
         busy = true; if (!ready) { waiting = s; return; }
         id++; Bundle b = new Bundle();
         if (tts.speak(s, TextToSpeech.QUEUE_FLUSH, b, "u" + id) != TextToSpeech.SUCCESS) busy = false;
     }
-    synchronized void stop() { id++; waiting = null; busy = false; if (ready) tts.stop(); }
-    boolean busy() { return busy; }
+    synchronized void stop() { id++; waiting = null; clips.stop(); if (busy && ready) tts.stop(); busy = false; }
+    boolean busy() { return busy || clips.busy(); }
 }

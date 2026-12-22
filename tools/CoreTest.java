@@ -9,7 +9,7 @@ public class CoreTest {
     public static void main(String[] a) throws Exception {
         StringBuilder o = new StringBuilder();
         Core c = new Core(new String(Files.readAllBytes(Paths.get(a[0])), StandardCharsets.UTF_8), new Core.Voice() {
-            public void say(String s) { o.append((long) t).append(' ').append(s).append('\n'); until = t + (s.isEmpty() ? 0 : 350 + s.length() * 62); }
+            public void say(String s) { o.append((long) t).append(' ').append(s).append('\n'); until = t + (s.isEmpty() ? 0 : 300 + s.length() * 58); }
             public void stop() { until = t; }
             public boolean busy() { return t < until; }
             public void snd(String n) { o.append((long) t).append(" #").append(n).append('\n'); }
