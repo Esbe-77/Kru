@@ -8,7 +8,7 @@ node tools/test.mjs
 node tools/resources.mjs
 "$BT/aapt2.exe" compile --dir android/res -o "$O/res.zip"
 VC=$(date +%y%m%d%H)
-"$BT/aapt2.exe" link -o "$O/a.apk" -I "$AJ" --manifest android/AndroidManifest.xml --java "$O/gen" --min-sdk-version 26 --target-sdk-version 36 --version-code $VC --version-name 2.1 "$O/res.zip"
+"$BT/aapt2.exe" link -o "$O/a.apk" -I "$AJ" --manifest android/AndroidManifest.xml --java "$O/gen" --min-sdk-version 26 --target-sdk-version 36 --version-code $VC --version-name 2.2 "$O/res.zip"
 "$J/javac.exe" -encoding UTF-8 -Xlint:-options -source 11 -target 11 -cp "$AJ" -d "$O/cls" "$O/gen/app/kru/R.java" android/src/app/kru/*.java
 # the phone's player must do exactly what the tested browser player does
 "$J/javac.exe" -encoding UTF-8 -d "$O/test" android/src/app/kru/Core.java android/src/app/kru/Adpcm.java tools/CoreTest.java tools/ClipTest.java

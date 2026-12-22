@@ -2,7 +2,7 @@
 
 A Muay Thai padholder in your headphones. Pick a topic, press Start, put the phone away and hit what you hear.
 
-**[Download Kru.apk](https://github.com/Esbe-77/Kru/raw/main/Kru.apk)** (version 2.1, Android 8 or newer)
+**[Download Kru.apk](https://github.com/Esbe-77/Kru/raw/main/Kru.apk)** (version 2.2, Android 8 or newer)
 
 Open the link on your phone, tap the downloaded file, and allow installs from your browser when Android asks. Play Protect may warn you, because the app isn't from the Play Store.
 
